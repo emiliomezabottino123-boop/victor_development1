@@ -13,6 +13,7 @@
   /*  WHATSAPP: cambiá el número en los enlaces wa.me/595XXXXXXXXX abajo
       INSTAGRAM: cambiá el usuario @tu_usuario abajo
       PROYECTOS: reemplazá las imágenes y descripciones
+      EMAIL: cambiá el mailto: en los enlaces con tu email real
       ===================================================== */
 
   :root {
@@ -50,10 +51,72 @@
   .nav-inner { display: flex; justify-content: space-between; align-items: center; }
   .logo { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
   .logo span { color: var(--accent); }
+  .nav-right { display: flex; align-items: center; gap: 20px; }
   .nav-links { display: flex; gap: 32px; }
   .nav-links a { font-size: 14px; color: var(--text-soft); transition: color 0.2s; }
   .nav-links a:hover { color: var(--text); }
   @media (max-width: 640px) { .nav-links { display: none; } }
+
+  /* Language selector */
+  .lang-selector { position: relative; }
+  .lang-btn {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: white;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text);
+    transition: all 0.2s;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .lang-btn .arrow {
+    font-size: 10px;
+    color: var(--text-mute);
+    transition: transform 0.2s;
+    display: inline-block;
+  }
+  .lang-selector.open .lang-btn { border-color: var(--accent); color: var(--accent); }
+  .lang-selector.open .arrow { transform: rotate(180deg); }
+  .lang-dropdown {
+    position: absolute; top: calc(100% + 8px); right: 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+    box-shadow: 0 8px 24px -4px rgba(0,0,0,0.12);
+    min-width: 175px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition: opacity 0.15s, transform 0.15s;
+    z-index: 200;
+  }
+  .lang-selector.open .lang-dropdown {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .lang-option {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.15s;
+    color: var(--text);
+    user-select: none;
+  }
+  .lang-option:hover { background: var(--bg-alt); }
+  .lang-option.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .lang-option .flag { font-size: 18px; line-height: 1; }
+  .lang-option .opt-label { flex: 1; }
+  .lang-option .check { color: var(--accent); font-size: 12px; opacity: 0; }
+  .lang-option.active .check { opacity: 1; }
 
   /* Hero */
   .hero { padding: 100px 0 80px; }
@@ -93,10 +156,7 @@
     cursor: pointer;
     border: none;
   }
-  .btn-primary {
-    background: var(--text);
-    color: white;
-  }
+  .btn-primary { background: var(--text); color: white; }
   .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
   .btn-secondary {
     background: white;
@@ -106,6 +166,11 @@
   .btn-secondary:hover { border-color: var(--text); }
   .btn-whatsapp { background: var(--whatsapp); color: white; }
   .btn-whatsapp:hover { background: #1DA851; transform: translateY(-1px); }
+  .btn-email { background: var(--accent); color: white; }
+  .btn-email:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+  /* Hide EN-only elements on initial load (default lang is ES) */
+  [data-lang-show="en"] { display: none; }
 
   /* Stats */
   .stats {
@@ -178,12 +243,11 @@
   }
   .service-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
   .service-card p { color: var(--text-soft); font-size: 15px; margin-bottom: 16px; }
-  .service-price {
-    font-weight: 700;
-    color: var(--accent);
-    font-size: 15px;
+  .service-price { font-weight: 700; color: var(--accent); font-size: 15px; }
+  .service-price .from {
+    font-size: 12px; color: var(--text-mute); font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.05em; display: block;
   }
-  .service-price .from { font-size: 12px; color: var(--text-mute); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; display: block; }
 
   /* Portfolio */
   .portfolio-grid {
@@ -202,12 +266,8 @@
   .project-img {
     aspect-ratio: 16/10;
     background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--accent-dark);
-    font-weight: 600;
-    font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent-dark); font-weight: 600; font-size: 14px;
     border-bottom: 1px solid var(--border);
   }
   .project-body { padding: 24px; }
@@ -268,6 +328,8 @@
   }
   .cta-section .btn-primary { background: white; color: var(--text); }
   .cta-section .btn-primary:hover { background: var(--accent); color: white; }
+  .cta-section .btn-email { background: white; color: var(--text); }
+  .cta-section .btn-email:hover { background: var(--accent); color: white; }
 
   /* Footer */
   footer {
@@ -282,10 +344,8 @@
   /* Floating WhatsApp */
   .float-wa {
     position: fixed;
-    bottom: 24px;
-    right: 24px;
-    width: 56px;
-    height: 56px;
+    bottom: 24px; right: 24px;
+    width: 56px; height: 56px;
     background: var(--whatsapp);
     border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
@@ -302,44 +362,69 @@
 <nav>
   <div class="container nav-inner">
     <div class="logo">Victor<span>Development</span></div>
-    <div class="nav-links">
-      <a href="#servicios">Servicios</a>
-      <a href="#trabajos">Trabajos</a>
-      <a href="#proceso">Proceso</a>
-      <a href="#contacto">Contacto</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#servicios" data-i18n="nav.services">Servicios</a>
+        <a href="#trabajos" data-i18n="nav.work">Trabajos</a>
+        <a href="#proceso" data-i18n="nav.process">Proceso</a>
+        <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+      </div>
+      <div class="lang-selector" id="langSelector">
+        <button class="lang-btn" id="langBtn" aria-label="Seleccionar idioma / Select language">
+          <span id="langFlag">🇵🇾</span>
+          <span id="langLabel">Español (Gs.)</span>
+          <span class="arrow">▾</span>
+        </button>
+        <div class="lang-dropdown" id="langDropdown" role="listbox">
+          <div class="lang-option active" data-lang="es" id="optEs" role="option" tabindex="0">
+            <span class="flag">🇵🇾</span>
+            <span class="opt-label">Español (Gs.)</span>
+            <span class="check">✓</span>
+          </div>
+          <div class="lang-option" data-lang="en" id="optEn" role="option" tabindex="0">
+            <span class="flag">🇺🇸</span>
+            <span class="opt-label">English (USD)</span>
+            <span class="check">✓</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </nav>
 
 <header class="hero">
   <div class="container">
-    <span class="hero-tag">Desarrollador Web · Paraguay</span>
-    <h1>Páginas web que <span class="highlight">traen clientes</span> a tu negocio.</h1>
-    <p>Hago sitios simples, rápidos y profesionales para negocios paraguayos. Entrega en 7-10 días, dominio y hosting incluidos el primer año.</p>
+    <span class="hero-tag" data-i18n="hero.tag">Desarrollador Web · Paraguay</span>
+    <h1 data-i18n-html="hero.h1">Páginas web que <span class="highlight">traen clientes</span> a tu negocio.</h1>
+    <p data-i18n="hero.p">Hago sitios simples, rápidos y profesionales para negocios paraguayos. Entrega en 7-10 días, dominio y hosting incluidos el primer año.</p>
     <div class="cta-row">
-      <a href="https://wa.me/595972652579?text=Hola%20Victor!%20Vi%20tu%20web%20y%20quiero%20m%C3%A1s%20info" class="btn btn-whatsapp" target="_blank">
+      <a href="https://wa.me/595972652579?text=Hola%20Victor!%20Vi%20tu%20web%20y%20quiero%20m%C3%A1s%20info" class="btn btn-whatsapp" target="_blank" data-lang-show="es">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Hablar por WhatsApp
       </a>
-      <a href="#trabajos" class="btn btn-secondary">Ver trabajos</a>
+      <a href="mailto:contact@victordevelopment.com" class="btn btn-email" data-lang-show="en">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Send me an Email
+      </a>
+      <a href="#trabajos" class="btn btn-secondary" data-i18n="hero.cta.work">Ver trabajos</a>
     </div>
 
     <div class="stats">
       <div>
         <div class="stat-num">7-10</div>
-        <div class="stat-label">días de entrega</div>
+        <div class="stat-label" data-i18n="stats.days">días de entrega</div>
       </div>
       <div>
-        <div class="stat-num">Gs. 1M+</div>
-        <div class="stat-label">desde, todo incluido</div>
+        <div class="stat-num" data-i18n="stats.price.num">Gs. 1M+</div>
+        <div class="stat-label" data-i18n="stats.price.label">desde, todo incluido</div>
       </div>
       <div>
         <div class="stat-num">100%</div>
-        <div class="stat-label">responsive y rápido</div>
+        <div class="stat-label" data-i18n="stats.responsive">responsive y rápido</div>
       </div>
       <div>
         <div class="stat-num">PY</div>
-        <div class="stat-label">soporte local</div>
+        <div class="stat-label" data-i18n="stats.local">soporte local</div>
       </div>
     </div>
   </div>
@@ -347,28 +432,37 @@
 
 <section class="services" id="servicios">
   <div class="container">
-    <div class="section-tag">Servicios</div>
-    <h2 class="section-title">Lo que puedo hacer para tu negocio</h2>
-    <p class="section-desc">Soluciones simples y efectivas, sin complicarte con cosas que no necesitás.</p>
+    <div class="section-tag" data-i18n="section.services">Servicios</div>
+    <h2 class="section-title" data-i18n="services.title">Lo que puedo hacer para tu negocio</h2>
+    <p class="section-desc" data-i18n="services.desc">Soluciones simples y efectivas, sin complicarte con cosas que no necesitás.</p>
 
     <div class="service-grid">
       <div class="service-card">
         <div class="service-icon">◆</div>
-        <h3>Landing page</h3>
-        <p>Una página clara con tu información, servicios y contacto. Ideal para que te encuentren en Google.</p>
-        <div class="service-price"><span class="from">Desde</span>Gs. 1.000.000</div>
+        <h3 data-i18n="service1.name">Landing page</h3>
+        <p data-i18n="service1.desc">Una página clara con tu información, servicios y contacto. Ideal para que te encuentren en Google.</p>
+        <div class="service-price">
+          <span class="from" data-i18n="service.from">Desde</span>
+          <span data-i18n="service1.price">Gs. 1.000.000</span>
+        </div>
       </div>
       <div class="service-card">
         <div class="service-icon">▣</div>
-        <h3>Tienda online básica</h3>
-        <p>Catálogo de productos con carrito y enlaces a WhatsApp para cerrar la venta. Vendé sin Instagram.</p>
-        <div class="service-price"><span class="from">Desde</span>Gs. 2.500.000</div>
+        <h3 data-i18n="service2.name">Tienda online básica</h3>
+        <p data-i18n="service2.desc">Catálogo de productos con carrito y enlaces a WhatsApp para cerrar la venta. Vendé sin Instagram.</p>
+        <div class="service-price">
+          <span class="from" data-i18n="service.from">Desde</span>
+          <span data-i18n="service2.price">Gs. 2.500.000</span>
+        </div>
       </div>
       <div class="service-card">
         <div class="service-icon">✦</div>
-        <h3>Blog o portafolio</h3>
-        <p>Mostrá tus trabajos, casos o publicá artículos. Perfecto para profesionales y creativos.</p>
-        <div class="service-price"><span class="from">Desde</span>Gs. 1.500.000</div>
+        <h3 data-i18n="service3.name">Blog o portafolio</h3>
+        <p data-i18n="service3.desc">Mostrá tus trabajos, casos o publicá artículos. Perfecto para profesionales y creativos.</p>
+        <div class="service-price">
+          <span class="from" data-i18n="service.from">Desde</span>
+          <span data-i18n="service3.price">Gs. 1.500.000</span>
+        </div>
       </div>
     </div>
   </div>
@@ -376,18 +470,18 @@
 
 <section id="trabajos">
   <div class="container">
-    <div class="section-tag">Portafolio</div>
-    <h2 class="section-title">Trabajos recientes</h2>
-    <p class="section-desc">Cada proyecto está pensado para que el cliente venda más, no para que se vea bonito y nada más.</p>
+    <div class="section-tag" data-i18n="section.portfolio">Portafolio</div>
+    <h2 class="section-title" data-i18n="portfolio.title">Trabajos recientes</h2>
+    <p class="section-desc" data-i18n="portfolio.desc">Cada proyecto está pensado para que el cliente venda más, no para que se vea bonito y nada más.</p>
 
     <div class="portfolio-grid">
       <!-- TODO: Reemplazá las imágenes y datos por tus proyectos reales -->
       <div class="project">
         <div class="project-img"><img src="foto/trabajo1.png" alt="Proyecto 1" style="width:100%;height:100%;object-fit:cover;"></div>
         <div class="project-body">
-          <div class="project-meta">Proyecto 1 · 2024</div>
-          <h3>Landing page — Restaurante</h3>
-          <p>Sitio para restaurante con secciones de menú, horarios, reservas por WhatsApp y galería de platos. Diseño elegante enfocado en atraer clientes y facilitar reservas.</p>
+          <div class="project-meta" data-i18n="project1.meta">Proyecto 1 · 2024</div>
+          <h3 data-i18n="project1.title">Landing page — Restaurante</h3>
+          <p data-i18n="project1.desc">Sitio para restaurante con secciones de menú, horarios, reservas por WhatsApp y galería de platos. Diseño elegante enfocado en atraer clientes y facilitar reservas.</p>
           <div class="project-tags">
             <span class="tag">HTML</span>
             <span class="tag">CSS</span>
@@ -399,9 +493,9 @@
       <div class="project">
         <div class="project-img"><img src="foto/trabajo2.png" alt="Proyecto 2" style="width:100%;height:100%;object-fit:cover;"></div>
         <div class="project-body">
-          <div class="project-meta">Proyecto 2 · 2024</div>
-          <h3>Landing page — Hotel & Resort</h3>
-          <p>Sitio para hotel con presentación de habitaciones, amenidades, galería y botón de reserva. Diseño moderno y visual pensado para transmitir lujo y generar consultas.</p>
+          <div class="project-meta" data-i18n="project2.meta">Proyecto 2 · 2024</div>
+          <h3 data-i18n="project2.title">Landing page — Hotel &amp; Resort</h3>
+          <p data-i18n="project2.desc">Sitio para hotel con presentación de habitaciones, amenidades, galería y botón de reserva. Diseño moderno y visual pensado para transmitir lujo y generar consultas.</p>
           <div class="project-tags">
             <span class="tag">HTML</span>
             <span class="tag">CSS</span>
@@ -415,30 +509,30 @@
 
 <section class="process" id="proceso">
   <div class="container">
-    <div class="section-tag">Proceso</div>
-    <h2 class="section-title">Así trabajamos juntos</h2>
-    <p class="section-desc">Sin complicaciones, sin lenguaje técnico, y con plazos claros desde el día uno.</p>
+    <div class="section-tag" data-i18n="section.process">Proceso</div>
+    <h2 class="section-title" data-i18n="process.title">Así trabajamos juntos</h2>
+    <p class="section-desc" data-i18n="process.desc">Sin complicaciones, sin lenguaje técnico, y con plazos claros desde el día uno.</p>
 
     <div class="process-grid">
       <div class="step">
         <div class="step-num">1</div>
-        <h4>Charla inicial</h4>
-        <p>Hablamos por WhatsApp o video-llamada para entender tu negocio y qué necesitás. Sin compromiso.</p>
+        <h4 data-i18n="step1.title">Charla inicial</h4>
+        <p data-i18n="step1.desc">Hablamos por WhatsApp o video-llamada para entender tu negocio y qué necesitás. Sin compromiso.</p>
       </div>
       <div class="step">
         <div class="step-num">2</div>
-        <h4>Propuesta</h4>
-        <p>Te paso una cotización clara y un plazo. Si te gusta, arrancamos con el 50% de seña.</p>
+        <h4 data-i18n="step2.title">Propuesta</h4>
+        <p data-i18n="step2.desc">Te paso una cotización clara y un plazo. Si te gusta, arrancamos con el 50% de seña.</p>
       </div>
       <div class="step">
         <div class="step-num">3</div>
-        <h4>Diseño y desarrollo</h4>
-        <p>En 5-7 días te muestro la primera versión. Hacemos hasta 2 rondas de cambios.</p>
+        <h4 data-i18n="step3.title">Diseño y desarrollo</h4>
+        <p data-i18n="step3.desc">En 5-7 días te muestro la primera versión. Hacemos hasta 2 rondas de cambios.</p>
       </div>
       <div class="step">
         <div class="step-num">4</div>
-        <h4>Lanzamiento</h4>
-        <p>Subimos la web, configuramos dominio, te enseño a usarla. Soporte de 30 días incluido.</p>
+        <h4 data-i18n="step4.title">Lanzamiento</h4>
+        <p data-i18n="step4.desc">Subimos la web, configuramos dominio, te enseño a usarla. Soporte de 30 días incluido.</p>
       </div>
     </div>
   </div>
@@ -447,15 +541,18 @@
 <section id="contacto">
   <div class="container">
     <div class="cta-section">
-      <h2>¿Listo para tener tu web?</h2>
-      <p>Mandame un mensaje y conversamos. Te paso ejemplos y un presupuesto sin compromiso, en menos de 24 horas.</p>
+      <h2 data-i18n="cta.title">¿Listo para tener tu web?</h2>
+      <p data-i18n="cta.desc">Mandame un mensaje y conversamos. Te paso ejemplos y un presupuesto sin compromiso, en menos de 24 horas.</p>
       <div class="cta-row" style="justify-content: center;">
-        <a href="https://wa.me/595972652579?text=Hola%20Victor!%20Quiero%20info%20sobre%20una%20web" class="btn btn-whatsapp" target="_blank">
+        <a href="https://wa.me/595972652579?text=Hola%20Victor!%20Quiero%20info%20sobre%20una%20web" class="btn btn-whatsapp" target="_blank" data-lang-show="es">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           Escribime por WhatsApp
         </a>
-        <a href="https://instagram.com/victor_development1
-" class="btn btn-secondary" target="_blank">Instagram</a>
+        <a href="mailto:contact@victordevelopment.com" class="btn btn-email" data-lang-show="en">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          Send me an Email
+        </a>
+        <a href="https://instagram.com/victor_development1" class="btn btn-secondary" target="_blank">Instagram</a>
       </div>
     </div>
   </div>
@@ -465,7 +562,8 @@
   <div class="container footer-inner">
     <div>© 2026 Victor Development · Paraguay</div>
     <div class="footer-links">
-      <a href="https://wa.me/595972652579">WhatsApp</a>
+      <a href="https://wa.me/595972652579" data-lang-show="es">WhatsApp</a>
+      <a href="mailto:contact@victordevelopment.com" data-lang-show="en">Email</a>
       <a href="https://instagram.com/Victor_development1">Instagram</a>
     </div>
   </div>
@@ -474,6 +572,183 @@
 <a href="https://wa.me/595972652579?text=Hola%20Victor!" class="float-wa" target="_blank" aria-label="Escribir por WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
+
+<script>
+(function () {
+  var translations = {
+    es: {
+      'nav.services':    'Servicios',
+      'nav.work':        'Trabajos',
+      'nav.process':     'Proceso',
+      'nav.contact':     'Contacto',
+      'hero.tag':        'Desarrollador Web · Paraguay',
+      'hero.h1':         'Páginas web que <span class="highlight">traen clientes</span> a tu negocio.',
+      'hero.p':          'Hago sitios simples, rápidos y profesionales para negocios paraguayos. Entrega en 7-10 días, dominio y hosting incluidos el primer año.',
+      'hero.cta.work':   'Ver trabajos',
+      'stats.days':      'días de entrega',
+      'stats.price.num': 'Gs. 1M+',
+      'stats.price.label': 'desde, todo incluido',
+      'stats.responsive': 'responsive y rápido',
+      'stats.local':     'soporte local',
+      'section.services': 'Servicios',
+      'services.title':  'Lo que puedo hacer para tu negocio',
+      'services.desc':   'Soluciones simples y efectivas, sin complicarte con cosas que no necesitás.',
+      'service.from':    'Desde',
+      'service1.name':   'Landing page',
+      'service1.desc':   'Una página clara con tu información, servicios y contacto. Ideal para que te encuentren en Google.',
+      'service1.price':  'Gs. 1.000.000',
+      'service2.name':   'Tienda online básica',
+      'service2.desc':   'Catálogo de productos con carrito y enlaces a WhatsApp para cerrar la venta. Vendé sin Instagram.',
+      'service2.price':  'Gs. 2.500.000',
+      'service3.name':   'Blog o portafolio',
+      'service3.desc':   'Mostrá tus trabajos, casos o publicá artículos. Perfecto para profesionales y creativos.',
+      'service3.price':  'Gs. 1.500.000',
+      'section.portfolio': 'Portafolio',
+      'portfolio.title': 'Trabajos recientes',
+      'portfolio.desc':  'Cada proyecto está pensado para que el cliente venda más, no para que se vea bonito y nada más.',
+      'project1.meta':   'Proyecto 1 · 2024',
+      'project1.title':  'Landing page — Restaurante',
+      'project1.desc':   'Sitio para restaurante con secciones de menú, horarios, reservas por WhatsApp y galería de platos. Diseño elegante enfocado en atraer clientes y facilitar reservas.',
+      'project2.meta':   'Proyecto 2 · 2024',
+      'project2.title':  'Landing page — Hotel & Resort',
+      'project2.desc':   'Sitio para hotel con presentación de habitaciones, amenidades, galería y botón de reserva. Diseño moderno y visual pensado para transmitir lujo y generar consultas.',
+      'section.process': 'Proceso',
+      'process.title':   'Así trabajamos juntos',
+      'process.desc':    'Sin complicaciones, sin lenguaje técnico, y con plazos claros desde el día uno.',
+      'step1.title':     'Charla inicial',
+      'step1.desc':      'Hablamos por WhatsApp o video-llamada para entender tu negocio y qué necesitás. Sin compromiso.',
+      'step2.title':     'Propuesta',
+      'step2.desc':      'Te paso una cotización clara y un plazo. Si te gusta, arrancamos con el 50% de seña.',
+      'step3.title':     'Diseño y desarrollo',
+      'step3.desc':      'En 5-7 días te muestro la primera versión. Hacemos hasta 2 rondas de cambios.',
+      'step4.title':     'Lanzamiento',
+      'step4.desc':      'Subimos la web, configuramos dominio, te enseño a usarla. Soporte de 30 días incluido.',
+      'cta.title':       '¿Listo para tener tu web?',
+      'cta.desc':        'Mandame un mensaje y conversamos. Te paso ejemplos y un presupuesto sin compromiso, en menos de 24 horas.'
+    },
+    en: {
+      'nav.services':    'Services',
+      'nav.work':        'Work',
+      'nav.process':     'Process',
+      'nav.contact':     'Contact',
+      'hero.tag':        'Web Developer · Paraguay',
+      'hero.h1':         'Websites that <span class="highlight">bring clients</span> to your business.',
+      'hero.p':          'I build simple, fast, and professional websites. Delivered in 7-10 days, domain and hosting included the first year.',
+      'hero.cta.work':   'View my work',
+      'stats.days':      'days delivery',
+      'stats.price.num': '$250+',
+      'stats.price.label': 'starting, all included',
+      'stats.responsive': 'responsive & fast',
+      'stats.local':     'local support',
+      'section.services': 'Services',
+      'services.title':  'What I can do for your business',
+      'services.desc':   'Simple and effective solutions, without overcomplicating things.',
+      'service.from':    'From',
+      'service1.name':   'Landing page',
+      'service1.desc':   'A clean page with your info, services, and contact. Perfect for being found on Google.',
+      'service1.price':  '$250',
+      'service2.name':   'Basic online store',
+      'service2.desc':   'Product catalog with cart and WhatsApp links to close sales. Sell without Instagram.',
+      'service2.price':  '$600',
+      'service3.name':   'Blog or portfolio',
+      'service3.desc':   'Showcase your work, cases, or publish articles. Perfect for professionals and creatives.',
+      'service3.price':  '$350',
+      'section.portfolio': 'Portfolio',
+      'portfolio.title': 'Recent work',
+      'portfolio.desc':  'Every project is built to help your business grow, not just to look pretty.',
+      'project1.meta':   'Project 1 · 2024',
+      'project1.title':  'Landing page — Restaurant',
+      'project1.desc':   'Restaurant website with menu sections, hours, WhatsApp reservations, and a food gallery. Elegant design focused on attracting clients and enabling bookings.',
+      'project2.meta':   'Project 2 · 2024',
+      'project2.title':  'Landing page — Hotel & Resort',
+      'project2.desc':   'Hotel website with room showcase, amenities, gallery, and booking button. Modern, visual design crafted to convey luxury and generate inquiries.',
+      'section.process': 'Process',
+      'process.title':   'How we work together',
+      'process.desc':    'No jargon, no complications, and clear timelines from day one.',
+      'step1.title':     'Initial chat',
+      'step1.desc':      'We talk via WhatsApp or video call to understand your business and what you need. No commitment.',
+      'step2.title':     'Proposal',
+      'step2.desc':      'I send you a clear quote and timeline. If you like it, we start with a 50% deposit.',
+      'step3.title':     'Design & development',
+      'step3.desc':      'In 5-7 days I show you the first version. We do up to 2 rounds of revisions.',
+      'step4.title':     'Launch',
+      'step4.desc':      'We publish the site, set up the domain, and I walk you through using it. 30-day support included.',
+      'cta.title':       'Ready to get your website?',
+      'cta.desc':        "Send me a message and let's talk. I'll share examples and a quote with no commitment, in under 24 hours."
+    }
+  };
+
+  function applyLang(lang) {
+    var t = translations[lang];
+
+    // Update plain text nodes
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) el.textContent = t[key];
+    });
+
+    // Update innerHTML nodes (h1 with highlight span)
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-html');
+      if (t[key] !== undefined) el.innerHTML = t[key];
+    });
+
+    // Show/hide language-specific elements
+    document.querySelectorAll('[data-lang-show]').forEach(function (el) {
+      var show = el.getAttribute('data-lang-show') === lang;
+      el.style.display = show ? (el.classList.contains('btn') ? 'inline-flex' : 'inline') : 'none';
+    });
+
+    // Update selector button label
+    document.getElementById('langFlag').textContent  = lang === 'es' ? '🇵🇾' : '🇺🇸';
+    document.getElementById('langLabel').textContent = lang === 'es' ? 'Español (Gs.)' : 'English (USD)';
+
+    // Update active state in dropdown
+    document.getElementById('optEs').classList.toggle('active', lang === 'es');
+    document.getElementById('optEn').classList.toggle('active', lang === 'en');
+
+    // Update html lang attribute
+    document.documentElement.lang = lang === 'es' ? 'es' : 'en';
+
+    // Persist preference
+    try { localStorage.setItem('vd-lang', lang); } catch (e) {}
+  }
+
+  // Dropdown open/close
+  var selector = document.getElementById('langSelector');
+  var btn      = document.getElementById('langBtn');
+
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    selector.classList.toggle('open');
+  });
+
+  document.addEventListener('click', function () {
+    selector.classList.remove('open');
+  });
+
+  // Keyboard support for dropdown options
+  document.querySelectorAll('.lang-option').forEach(function (opt) {
+    opt.addEventListener('click', function (e) {
+      e.stopPropagation();
+      applyLang(opt.getAttribute('data-lang'));
+      selector.classList.remove('open');
+    });
+    opt.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        applyLang(opt.getAttribute('data-lang'));
+        selector.classList.remove('open');
+      }
+    });
+  });
+
+  // Init: read saved preference or default to ES
+  var saved = 'es';
+  try { saved = localStorage.getItem('vd-lang') || 'es'; } catch (e) {}
+  applyLang(saved);
+})();
+</script>
 
 </body>
 </html>
